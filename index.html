@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>USTA RASHID</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg: var(--tg-theme-bg-color, #f5f3ee);
+  --card: var(--tg-theme-secondary-bg-color, #ffffff);
+  --fg: var(--tg-theme-text-color, #17212b);
+  --muted: var(--tg-theme-hint-color, #707b85);
+  --line: rgba(128,128,128,.28);
+  --accent: #e2660f;
+  --accent-fg: #ffffff;
+  --danger: #d33a3a;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: var(--tg-theme-bg-color, #17212b);
+    --card: var(--tg-theme-secondary-bg-color, #232e3c);
+    --fg: var(--tg-theme-text-color, #f2f2f2);
+    --muted: var(--tg-theme-hint-color, #8d9499);
+    --line: rgba(255,255,255,.14);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.45;
+  padding:14px 14px 32px;max-width:540px;margin:0 auto;
+}
+h1{font-size:20px;font-weight:600;margin:0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--accent);color:var(--accent-fg);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:none}
+.sub{font-size:13px;color:var(--muted)}
+.langs{display:flex;gap:6px;margin:12px 0 18px}
+.lang{flex:1;border:1px solid var(--line);background:transparent;color:var(--fg);
+  border-radius:10px;padding:7px 4px;font-size:13px;cursor:pointer;font-family:inherit}
+.lang.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+section{margin-bottom:22px}
+section[hidden]{display:none}
+.lbl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.num{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-fg);
+  font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1.5px solid transparent;border-radius:14px;padding:14px 12px;
+  display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;font-family:inherit;
+  color:var(--fg);font-size:14px;font-weight:500}
+.tile .ico{font-size:24px;line-height:1}
+.tile.on{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1.5px solid transparent;border-radius:999px;padding:9px 15px;
+  font-size:14px;cursor:pointer;font-family:inherit;color:var(--fg)}
+.chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+textarea,input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;font-size:16px;font-family:inherit;color:var(--fg);resize:none}
+textarea{min-height:84px}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.row{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;
+  font-size:14px;font-family:inherit;color:var(--fg);cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:7px}
+.btn.on{border-color:var(--accent);color:var(--accent);font-weight:500}
+.err{color:var(--danger);font-size:13px;margin-top:6px}
+.err[hidden]{display:none}
+.info{background:var(--card);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted);
+  margin-top:10px;white-space:pre-line}
+.info[hidden]{display:none}
+#send{width:100%;margin-top:6px;background:var(--accent);color:var(--accent-fg);border:0;
+  border-radius:14px;padding:16px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
+.foot{margin-top:18px;display:flex;gap:8px}
+.foot a{flex:1;text-decoration:none;text-align:center;background:var(--card);color:var(--fg);
+  border-radius:12px;padding:12px;font-size:14px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo">U</div>
+  <div>
+    <h1>USTA RASHID</h1>
+    <div class="sub" id="sub">Maishiy texnika · Konditsioner · Videokuzatuv</div>
+  </div>
+</div>
+
+<div class="langs">
+  <button class="lang on" data-lang="lat">O‘zbekcha</button>
+  <button class="lang" data-lang="cyr">Ўзбекча</button>
+  <button class="lang" data-lang="ru">Русский</button>
+</div>
+
+<section id="s-kind">
+  <div class="lbl"><span class="num">1</span><span id="l-kind"></span></div>
+  <div class="tiles" id="kinds"></div>
+  <div class="info" id="kind-info" hidden></div>
+</section>
+
+<section id="s-item" hidden>
+  <div class="lbl"><span class="num">2</span><span id="l-item"></span></div>
+  <div class="chips" id="items"></div>
+</section>
+
+<section id="s-problem" hidden>
+  <div class="lbl"><span class="num">3</span><span id="l-problem"></span></div>
+  <div class="chips" id="problems"></div>
+  <textarea id="note" style="margin-top:10px"></textarea>
+  <div class="err" id="e-note" hidden></div>
+</section>
+
+<section id="s-address" hidden>
+  <div class="lbl"><span class="num">4</span><span id="l-address"></span></div>
+  <input id="address" autocomplete="street-address">
+  <div class="row">
+    <button class="btn" id="geo" type="button">📍 <span id="l-geo"></span></button>
+    <button class="btn" id="bring" type="button">🏠 <span id="l-bring"></span></button>
+  </div>
+  <div class="err" id="e-address" hidden></div>
+</section>
+
+<section id="s-phone" hidden>
+  <div class="lbl"><span class="num">5</span><span id="l-phone"></span></div>
+  <input id="phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67">
+  <div class="err" id="e-phone" hidden></div>
+  <button id="send" type="button"></button>
+</section>
+
+<div class="foot">
+  <a id="call" href="tel:+998954648189"></a>
+  <a id="map" href="#" target="_blank" rel="noopener"></a>
+</div>
+
+<script>
+var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+var PHONE = "+998954648189";
+var ADDRESS = "Dexqonobod tumani, Oqshom kafe ro'parasida";
+
+/* ---------- matnlar ---------- */
+var KINDS = ["Maishiy texnika", "Konditsioner", "Videokuzatuv", "Boshqa"];
+var ICON = {"Maishiy texnika":"🏠","Konditsioner":"❄️","Videokuzatuv":"📹","Boshqa":"🔧"};
+var SUBS = {
+  "Maishiy texnika":["Muzlatgich","Kir yuvish mashinasi","Televizor","Changyutgich","Mikroto'lqinli pech","Boshqa texnika"],
+  "Konditsioner":["O'rnatish","Tozalash","Gaz quyish","Ko'chirish","Ta'mirlash"],
+  "Videokuzatuv":["Yangi o'rnatish","Kamera qo'shish","Ta'mirlash","Telefonga ulash"],
+  "Boshqa":[]
+};
+var PROBS = {
+  "Maishiy texnika|Muzlatgich":["Sovutmayapti","Umuman ishlamayapti","Suv oqyapti","Shovqin qilyapti","Muz qotib qolgan"],
+  "Maishiy texnika|Kir yuvish mashinasi":["Suv olmayapti","Suvni chiqarmayapti","Baraban aylanmayapti","Suv oqyapti","Yonmayapti"],
+  "Maishiy texnika|Televizor":["Yonmayapti","Tasvir yo'q","Ovoz yo'q","Ekranda chiziq bor"],
+  "Maishiy texnika|Changyutgich":["Tortmayapti","Ishlamayapti","Qizib ketyapti"],
+  "Maishiy texnika|Mikroto'lqinli pech":["Qizdirmayapti","Ishlamayapti","Uchqun chiqyapti"],
+  "Konditsioner|Ta'mirlash":["Sovutmayapti","Suv tomyapti","Shovqin qilyapti","Yonmayapti","Muzlab qolyapti"],
+  "Videokuzatuv|Ta'mirlash":["Kamera ko'rinmayapti","Yozuv yo'q","Telefonda ochilmayapti","Tasvir sifatsiz"]
+};
+var RU = {
+  "Maishiy texnika":"Бытовая техника","Konditsioner":"Кондиционер","Videokuzatuv":"Видеонаблюдение","Boshqa":"Другое",
+  "Muzlatgich":"Холодильник","Kir yuvish mashinasi":"Стиральная машина","Televizor":"Телевизор",
+  "Changyutgich":"Пылесос","Mikroto'lqinli pech":"Микроволновка","Boshqa texnika":"Другая техника",
+  "O'rnatish":"Установка","Tozalash":"Чистка","Gaz quyish":"Заправка газом","Ko'chirish":"Перенос","Ta'mirlash":"Ремонт",
+  "Yangi o'rnatish":"Новая установка","Kamera qo'shish":"Добавить камеру","Telefonga ulash":"Подключить к телефону",
+  "Sovutmayapti":"Не охлаждает","Umuman ishlamayapti":"Совсем не работает","Suv oqyapti":"Течёт вода",
+  "Shovqin qilyapti":"Шумит","Muz qotib qolgan":"Намерзает лёд","Suv olmayapti":"Не набирает воду",
+  "Suvni chiqarmayapti":"Не сливает воду","Baraban aylanmayapti":"Барабан не крутится","Yonmayapti":"Не включается",
+  "Tasvir yo'q":"Нет изображения","Ovoz yo'q":"Нет звука","Ekranda chiziq bor":"Полосы на экране",
+  "Tortmayapti":"Не тянет","Ishlamayapti":"Не работает","Qizib ketyapti":"Перегревается",
+  "Qizdirmayapti":"Не греет","Uchqun chiqyapti":"Искрит","Suv tomyapti":"Капает вода","Muzlab qolyapti":"Обмерзает",
+  "Kamera ko'rinmayapti":"Камера не видна","Yozuv yo'q":"Нет записи",
+  "Telefonda ochilmayapti":"Не открывается на телефоне","Tasvir sifatsiz":"Плохое изображение"
+};
+var INFO = {
+  "Maishiy texnika":{lat:"Muzlatgich, kir yuvish mashinasi, televizor, changyutgich, mikroto'lqinli pech va boshqa uy texnikasi. Usta aniq sababni topib, narxni oldindan aytadi.",
+                     ru:"Холодильники, стиральные машины, телевизоры, пылесосы, микроволновки и другая бытовая техника. Мастер найдёт точную причину и заранее назовёт цену."},
+  "Konditsioner":{lat:"O'rnatish, ta'mirlash, tozalash, gaz (freon) quyish va boshqa joyga ko'chirish.",
+                  ru:"Установка, ремонт, чистка, заправка газом (фреоном) и перенос на другое место."},
+  "Videokuzatuv":{lat:"Kameralarni o'rnatish va sozlash, registrator, telefondan masofadan ko'rish, mavjud tizimni ta'mirlash.",
+                  ru:"Установка и настройка камер, регистратор, удалённый просмотр с телефона, ремонт существующей системы."},
+  "Boshqa":{lat:"Ro'yxatda yo'q ish bo'lsa ham yozing, imkon bo'lsa yordam beramiz.",
+            ru:"Если вашей работы нет в списке, всё равно напишите — поможем, если это возможно."}
+};
+var T = {
+  sub:{lat:"Maishiy texnika · Konditsioner · Videokuzatuv", ru:"Бытовая техника · Кондиционеры · Видеонаблюдение"},
+  kind:{lat:"Qanday xizmat kerak?", ru:"Какая услуга нужна?"},
+  item_tech:{lat:"Qaysi texnika?", ru:"Какая техника?"},
+  item_what:{lat:"Nima kerak?", ru:"Что нужно?"},
+  problem:{lat:"Nima bo'lgan?", ru:"Что случилось?"},
+  note_ph:{lat:"Qo'shimcha izoh (ixtiyoriy)", ru:"Дополнительно (необязательно)"},
+  note_req:{lat:"Qisqacha yozing: nima kerak, nechta qurilma, qachon qulay",
+            ru:"Напишите коротко: что нужно, сколько устройств, когда удобно"},
+  address:{lat:"Manzilingiz", ru:"Ваш адрес"},
+  addr_ph:{lat:"Ko'cha, uy, mo'ljal", ru:"Улица, дом, ориентир"},
+  geo:{lat:"Joylashuvim", ru:"Моя геопозиция"},
+  bring:{lat:"O'zim keltiraman", ru:"Привезу сам"},
+  phone:{lat:"Telefon raqamingiz", ru:"Ваш телефон"},
+  send:{lat:"Arizani yuborish", ru:"Отправить заявку"},
+  e_addr:{lat:"Manzilni yozing yoki «O'zim keltiraman» ni tanlang.",
+          ru:"Напишите адрес или выберите «Привезу сам»."},
+  e_phone:{lat:"Telefon raqamini to'liq yozing.", ru:"Напишите номер телефона полностью."},
+  e_note:{lat:"Nima bo'lganini yozing yoki tugmani tanlang.", ru:"Напишите, что случилось, или выберите кнопку."},
+  geo_ok:{lat:"Joylashuv olindi ✓", ru:"Геопозиция получена ✓"},
+  geo_no:{lat:"Joylashuv olinmadi, manzilni yozing", ru:"Не удалось определить, напишите адрес"},
+  call:{lat:"📞 Qo'ng'iroq", ru:"📞 Позвонить"},
+  map:{lat:"📍 Manzil", ru:"📍 Адрес"}
+};
+
+/* ---------- transliteratsiya (lotin -> kirill) ---------- */
+var AP = "'’ʻʼ`‘", VOW = "aeiuAEIU";
+var SIM = {a:"а",b:"б",c:"ц",d:"д",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",
+           o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"х",y:"й",z:"з"};
+function cyr(src){
+  var out="",i=0;
+  function put(ch,up){out+=up?ch.toUpperCase():ch}
+  while(i<src.length){
+    var c=src[i],lo=c.toLowerCase(),up=(c!==lo&&c===c.toUpperCase());
+    var n1=i+1<src.length?src[i+1]:"", n1l=n1.toLowerCase();
+    var n2=i+2<src.length?src[i+2]:"", pv=i>0?src[i-1]:"";
+    if((lo==="o"||lo==="g")&&n1&&AP.indexOf(n1)>=0){put(lo==="o"?"ў":"ғ",up);i+=2}
+    else if(lo==="s"&&n1l==="h"){put("ш",up);i+=2}
+    else if(lo==="c"&&n1l==="h"){put("ч",up);i+=2}
+    else if(lo==="t"&&n1l==="s"){put("ц",up);i+=2}
+    else if(lo==="y"&&n1l==="o"&&n2&&AP.indexOf(n2)>=0){put("й",up);out+="ў";i+=3}
+    else if(lo==="y"&&n1l&&"ouae".indexOf(n1l)>=0){put({o:"ё",u:"ю",a:"я",e:"е"}[n1l],up);i+=2}
+    else if(lo==="e"){put(pv&&(/[a-zA-Z]/.test(pv)||AP.indexOf(pv)>=0)?"е":"э",up);i++}
+    else if(AP.indexOf(c)>=0){out+=(pv&&VOW.indexOf(pv)>=0&&/[a-zA-Z]/.test(n1))?"ъ":c;i++}
+    else if(SIM[lo]){put(SIM[lo],up);i++}
+    else{out+=c;i++}
+  }
+  return out;
+}
+var lang="lat";
+function t(key){var e=T[key];return lang==="ru"?e.ru:(lang==="cyr"?cyr(e.lat):e.lat)}
+function word(w){return lang==="ru"?(RU[w]||w):(lang==="cyr"?cyr(w):w)}
+
+/* ---------- holat ---------- */
+var sel={kind:null,item:null,problem:null,bring:false,lat:null,lon:null};
+var $=function(id){return document.getElementById(id)};
+
+function section(id,on){$(id).hidden=!on}
+var SECTIONS=["s-kind","s-item","s-problem","s-address","s-phone"];
+function renumber(){
+  var n=0;
+  for(var i=0;i<SECTIONS.length;i++){
+    var sec=$(SECTIONS[i]);
+    if(sec.hidden)continue;
+    n++;
+    var b=sec.querySelector(".num");
+    if(b)b.textContent=n;
+  }
+}
+
+function drawKinds(){
+  var box=$("kinds");box.innerHTML="";
+  KINDS.forEach(function(k){
+    var b=document.createElement("button");
+    b.type="button";b.className="tile"+(sel.kind===k?" on":"");
+    b.innerHTML='<span class="ico">'+ICON[k]+'</span><span></span>';
+    b.lastChild.textContent=word(k);
+    b.onclick=function(){pickKind(k)};
+    box.appendChild(b);
+  });
+}
+function drawItems(){
+  var box=$("items");box.innerHTML="";
+  (SUBS[sel.kind]||[]).forEach(function(it){
+    var b=document.createElement("button");
+    b.type="button";b.className="chip"+(sel.item===it?" on":"");
+    b.textContent=word(it);
+    b.onclick=function(){pickItem(it)};
+    box.appendChild(b);
+  });
+}
+function drawProblems(){
+  var box=$("problems");box.innerHTML="";
+  var list=PROBS[sel.kind+"|"+sel.item]||[];
+  list.forEach(function(p){
+    var b=document.createElement("button");
+    b.type="button";b.className="chip"+(sel.problem===p?" on":"");
+    b.textContent=word(p);
+    b.onclick=function(){sel.problem=(sel.problem===p?null:p);drawProblems();hide("e-note")};
+    box.appendChild(b);
+  });
+  $("note").placeholder=list.length?t("note_ph"):t("note_req");
+}
+function pickKind(k){
+  if(sel.kind!==k){sel.kind=k;sel.item=null;sel.problem=null;$("note").value=""}
+  drawKinds();
+  var subs=SUBS[k]||[];
+  var info=INFO[k];
+  $("kind-info").textContent=lang==="ru"?info.ru:(lang==="cyr"?cyr(info.lat):info.lat);
+  $("kind-info").hidden=false;
+  if(subs.length){
+    $("l-item").textContent=(k==="Maishiy texnika")?t("item_tech"):t("item_what");
+    drawItems();section("s-item",true);section("s-problem",false);
+  }else{
+    section("s-item",false);$("items").innerHTML="";
+    sel.item=null;drawProblems();section("s-problem",true);
+    $("l-problem").textContent=t("problem");
+  }
+  section("s-address",true);section("s-phone",true);renumber();
+  tg&&tg.HapticFeedback&&tg.HapticFeedback.selectionChanged();
+}
+function pickItem(it){
+  sel.item=it;sel.problem=null;drawItems();drawProblems();
+  $("l-problem").textContent=t("problem");
+  section("s-problem",true);renumber();
+  tg&&tg.HapticFeedback&&tg.HapticFeedback.selectionChanged();
+}
+
+function labels(){
+  $("sub").textContent=t("sub");
+  $("l-kind").textContent=t("kind");
+  $("l-problem").textContent=t("problem");
+  $("l-address").textContent=t("address");
+  $("l-phone").textContent=t("phone");
+  $("l-geo").textContent=t("geo");
+  $("l-bring").textContent=t("bring");
+  $("address").placeholder=t("addr_ph");
+  $("send").textContent=t("send");
+  $("call").textContent=t("call");
+  $("map").textContent=t("map");
+  if(sel.kind){$("l-item").textContent=(sel.kind==="Maishiy texnika")?t("item_tech"):t("item_what");}
+}
+function redraw(){
+  labels();drawKinds();
+  if(sel.kind){
+    var info=INFO[sel.kind];
+    $("kind-info").textContent=lang==="ru"?info.ru:(lang==="cyr"?cyr(info.lat):info.lat);
+    drawItems();drawProblems();
+  }
+}
+function setLang(l){
+  lang=l;
+  var bs=document.querySelectorAll(".lang");
+  for(var i=0;i<bs.length;i++)bs[i].className="lang"+(bs[i].dataset.lang===l?" on":"");
+  document.documentElement.lang=(l==="ru"?"ru":"uz");
+  redraw();
+}
+var langBtns=document.querySelectorAll(".lang");
+for(var i=0;i<langBtns.length;i++){
+  (function(b){b.onclick=function(){setLang(b.dataset.lang)}})(langBtns[i]);
+}
+
+/* ---------- manzil / telefon ---------- */
+function hide(id){var e=$(id);if(e)e.hidden=true}
+function err(id,msg){var e=$(id);if(!e)return;e.textContent=msg;e.hidden=false}
+
+$("bring").onclick=function(){
+  sel.bring=!sel.bring;
+  this.className="btn"+(sel.bring?" on":"");
+  $("address").disabled=sel.bring;
+  if(sel.bring){$("address").value="";$("geo").className="btn";sel.lat=sel.lon=null}
+  hide("e-address");
+};
+$("geo").onclick=function(){
+  var btn=this;
+  if(!navigator.geolocation){err("e-address",t("geo_no"));return}
+  navigator.geolocation.getCurrentPosition(function(p){
+    sel.lat=p.coords.latitude;sel.lon=p.coords.longitude;
+    sel.bring=false;$("bring").className="btn";$("address").disabled=false;
+    btn.className="btn on";$("l-geo").textContent=t("geo_ok");hide("e-address");
+  },function(){err("e-address",t("geo_no"))},{timeout:8000});
+};
+$("address").oninput=function(){hide("e-address")};
+$("phone").oninput=function(){hide("e-phone")};
+$("note").oninput=function(){hide("e-note")};
+
+function digits(s){return (s||"").replace(/\D/g,"")}
+
+function submit(){
+  if(!sel.kind)return;
+  var list=PROBS[sel.kind+"|"+sel.item]||[];
+  var note=$("note").value.trim();
+  if(!sel.problem&&!note){err("e-note",t("e_note"));return;}
+  var addr=$("address").value.trim();
+  if(!sel.bring&&!addr&&sel.lat===null){err("e-address",t("e_addr"));return}
+  var ph=$("phone").value.trim();
+  if(digits(ph).length<7){err("e-phone",t("e_phone"));return}
+
+  var data={
+    v:1,lang:lang,kind:sel.kind,item:sel.item||"",
+    problem:sel.problem||"",note:note,
+    address:sel.bring?"":addr,bring:sel.bring?1:0,
+    lat:sel.lat,lon:sel.lon,phone:ph
+  };
+  if(tg){tg.sendData(JSON.stringify(data));}
+  else{alert(JSON.stringify(data,null,1));}
+}
+$("send").onclick=submit;
+
+/* ---------- ishga tushirish ---------- */
+$("call").href="tel:"+PHONE;
+$("map").href="https://maps.google.com/?q="+encodeURIComponent(ADDRESS);
+if(tg){
+  tg.ready();tg.expand();
+  var lc=(tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||"";
+  setLang(lc.indexOf("ru")===0?"ru":"lat");
+}else{setLang("lat");}
+redraw();
+</script>
+</body>
+</html>
