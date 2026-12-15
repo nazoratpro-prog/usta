@@ -84,7 +84,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent)}
   <div class="logo">U</div>
   <div>
     <h1>USTA RASHID</h1>
-    <div class="sub" id="sub">Maishiy texnika · Konditsioner · Videokuzatuv</div>
+    <div class="sub" id="sub">Maishiy texnika · Konditsioner · Videokuzatuv · Santexnika</div>
   </div>
 </div>
 
@@ -140,12 +140,13 @@ var PHONE = "+998954648189";
 var ADDRESS = "Dexqonobod tumani, Oqshom kafe ro'parasida";
 
 /* ---------- matnlar ---------- */
-var KINDS = ["Maishiy texnika", "Konditsioner", "Videokuzatuv", "Boshqa"];
-var ICON = {"Maishiy texnika":"🏠","Konditsioner":"❄️","Videokuzatuv":"📹","Boshqa":"🔧"};
+var KINDS = ["Maishiy texnika", "Konditsioner", "Videokuzatuv", "Santexnika", "Boshqa"];
+var ICON = {"Maishiy texnika":"🏠","Konditsioner":"❄️","Videokuzatuv":"📹","Santexnika":"🚰","Boshqa":"🔧"};
 var SUBS = {
   "Maishiy texnika":["Muzlatgich","Kir yuvish mashinasi","Televizor","Changyutgich","Mikroto'lqinli pech","Boshqa texnika"],
   "Konditsioner":["O'rnatish","Tozalash","Gaz quyish","Ko'chirish","Ta'mirlash"],
   "Videokuzatuv":["Yangi o'rnatish","Kamera qo'shish","Ta'mirlash","Telefonga ulash"],
+  "Santexnika":["Kran / smesitel","Quvur oqyapti","Kanalizatsiya to'silgan","Unitaz / vanna","Suv isitgich (boyler)","Yangi o'rnatish"],
   "Boshqa":[]
 };
 var PROBS = {
@@ -155,10 +156,12 @@ var PROBS = {
   "Maishiy texnika|Changyutgich":["Tortmayapti","Ishlamayapti","Qizib ketyapti"],
   "Maishiy texnika|Mikroto'lqinli pech":["Qizdirmayapti","Ishlamayapti","Uchqun chiqyapti"],
   "Konditsioner|Ta'mirlash":["Sovutmayapti","Suv tomyapti","Shovqin qilyapti","Yonmayapti","Muzlab qolyapti"],
+  "Santexnika|Quvur oqyapti":["Quvur teshilgan","Ulanish joyidan oqyapti","Devor ichida","Bosim past"],
+  "Santexnika|Kanalizatsiya to'silgan":["Rakovina","Unitaz","Vanna / dush","Butun uyda"],
   "Videokuzatuv|Ta'mirlash":["Kamera ko'rinmayapti","Yozuv yo'q","Telefonda ochilmayapti","Tasvir sifatsiz"]
 };
 var RU = {
-  "Maishiy texnika":"Бытовая техника","Konditsioner":"Кондиционер","Videokuzatuv":"Видеонаблюдение","Boshqa":"Другое",
+  "Maishiy texnika":"Бытовая техника","Konditsioner":"Кондиционер","Videokuzatuv":"Видеонаблюдение","Santexnika":"Сантехника","Boshqa":"Другое",
   "Muzlatgich":"Холодильник","Kir yuvish mashinasi":"Стиральная машина","Televizor":"Телевизор",
   "Changyutgich":"Пылесос","Mikroto'lqinli pech":"Микроволновка","Boshqa texnika":"Другая техника",
   "O'rnatish":"Установка","Tozalash":"Чистка","Gaz quyish":"Заправка газом","Ko'chirish":"Перенос","Ta'mirlash":"Ремонт",
@@ -170,7 +173,11 @@ var RU = {
   "Tortmayapti":"Не тянет","Ishlamayapti":"Не работает","Qizib ketyapti":"Перегревается",
   "Qizdirmayapti":"Не греет","Uchqun chiqyapti":"Искрит","Suv tomyapti":"Капает вода","Muzlab qolyapti":"Обмерзает",
   "Kamera ko'rinmayapti":"Камера не видна","Yozuv yo'q":"Нет записи",
-  "Telefonda ochilmayapti":"Не открывается на телефоне","Tasvir sifatsiz":"Плохое изображение"
+  "Telefonda ochilmayapti":"Не открывается на телефоне","Tasvir sifatsiz":"Плохое изображение",
+  "Kran / smesitel":"Кран / смеситель","Quvur oqyapti":"Течёт труба","Kanalizatsiya to'silgan":"Засор канализации",
+  "Unitaz / vanna":"Унитаз / ванна","Suv isitgich (boyler)":"Водонагреватель (бойлер)","Quvur teshilgan":"Труба прорвана",
+  "Ulanish joyidan oqyapti":"Течёт в месте соединения","Devor ichida":"Внутри стены","Bosim past":"Слабый напор",
+  "Rakovina":"Раковина","Vanna / dush":"Ванна / душ","Unitaz":"Унитаз","Butun uyda":"Во всём доме"
 };
 var INFO = {
   "Maishiy texnika":{lat:"Muzlatgich, kir yuvish mashinasi, televizor, changyutgich, mikroto'lqinli pech va boshqa uy texnikasi. Usta aniq sababni topib, narxni oldindan aytadi.",
@@ -179,11 +186,13 @@ var INFO = {
                   ru:"Установка, ремонт, чистка, заправка газом (фреоном) и перенос на другое место."},
   "Videokuzatuv":{lat:"Kameralarni o'rnatish va sozlash, registrator, telefondan masofadan ko'rish, mavjud tizimni ta'mirlash.",
                   ru:"Установка и настройка камер, регистратор, удалённый просмотр с телефона, ремонт существующей системы."},
+  "Santexnika":{lat:"Kran va smesitel, quvur oqishi, kanalizatsiya to'silishi, unitaz va vanna, suv isitgich (boyler) o'rnatish va ta'mirlash.",
+                ru:"Краны и смесители, течь труб, засоры канализации, унитаз и ванна, установка и ремонт водонагревателя (бойлера)."},
   "Boshqa":{lat:"Ro'yxatda yo'q ish bo'lsa ham yozing, imkon bo'lsa yordam beramiz.",
             ru:"Если вашей работы нет в списке, всё равно напишите — поможем, если это возможно."}
 };
 var T = {
-  sub:{lat:"Maishiy texnika · Konditsioner · Videokuzatuv", ru:"Бытовая техника · Кондиционеры · Видеонаблюдение"},
+  sub:{lat:"Maishiy texnika · Konditsioner · Videokuzatuv · Santexnika", ru:"Бытовая техника · Кондиционеры · Видеонаблюдение · Сантехника"},
   kind:{lat:"Qanday xizmat kerak?", ru:"Какая услуга нужна?"},
   item_tech:{lat:"Qaysi texnika?", ru:"Какая техника?"},
   item_what:{lat:"Nima kerak?", ru:"Что нужно?"},
