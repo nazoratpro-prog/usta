@@ -7,28 +7,14 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  --bg: var(--tg-theme-bg-color, #f5f3ee);
-  --card: var(--tg-theme-secondary-bg-color, #ffffff);
-  --fg: var(--tg-theme-text-color, #17212b);
-  --muted: var(--tg-theme-hint-color, #707b85);
-  --line: rgba(128,128,128,.28);
-  --accent: #e2660f;
-  --accent-fg: #ffffff;
-  --danger: #d33a3a;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg: var(--tg-theme-bg-color, #17212b);
-    --card: var(--tg-theme-secondary-bg-color, #232e3c);
-    --fg: var(--tg-theme-text-color, #f2f2f2);
-    --muted: var(--tg-theme-hint-color, #8d9499);
-    --line: rgba(255,255,255,.14);
-  }
+  color-scheme:dark;
+  --bg:#0f1a2b; --card:#1a2840; --fg:#f3f6fb; --muted:#97a6bd;
+  --line:rgba(255,255,255,.14); --accent:#e2660f; --accent-fg:#fff; --danger:#ff6b6b;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:var(--bg);color:var(--fg);
+  background:radial-gradient(900px 420px at 50% -120px,#24406b 0%,#162540 45%,#0f1a2b 100%) fixed,#0f1a2b;color:var(--fg);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   font-size:16px;line-height:1.45;
   padding:14px 14px 32px;max-width:540px;margin:0 auto;
@@ -99,19 +85,87 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent)}
 .a-swing{transform-box:fill-box;transform-origin:50% 50%;animation:aswing 2s ease-in-out infinite}
 @keyframes aswing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
 @media (prefers-reduced-motion:reduce){.tile .ico svg *{animation:none!important}}
+
+/* ===== YANGI YIL (o'chirish: NY=false) ===== */
+.ny-lights{position:fixed;top:0;left:0;right:0;height:22px;z-index:50;pointer-events:none;display:flex;justify-content:space-around;
+  background:linear-gradient(#0000,#0000);border-top:2px solid #2d6a3e55}
+.ny-lights i{display:block;width:9px;height:13px;border-radius:50% 50% 55% 55%;margin-top:1px;animation:nyb 1.6s ease-in-out infinite;box-shadow:0 0 8px currentColor}
+.ny-lights i:nth-child(4n+1){color:#ff4d4d;background:#ff4d4d}.ny-lights i:nth-child(4n+2){color:#ffd23f;background:#ffd23f;animation-delay:.4s}
+.ny-lights i:nth-child(4n+3){color:#3fd16b;background:#3fd16b;animation-delay:.8s}.ny-lights i:nth-child(4n){color:#4da3ff;background:#4da3ff;animation-delay:1.2s}
+@keyframes nyb{0%,100%{opacity:1}50%{opacity:.35}}
+.ny-hat{position:absolute;top:-13px;left:-7px;width:34px;height:30px;transform:rotate(-18deg);pointer-events:none}
+.logo{position:relative}
+.ny-greet{margin:6px 0 2px;font-size:12px;font-weight:600;color:#e8590c;text-align:center}
+#ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){.ny-lights i{animation:none}}
+
+.tile{background:linear-gradient(160deg,#21324f,#18263d)!important;border:1.5px solid rgba(255,255,255,.09)!important;box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+.tile::after{content:"";position:absolute;top:0;right:0;width:46px;height:46px;pointer-events:none;border-radius:0 14px 0 0;background:radial-gradient(circle at 100% 0,rgba(255,255,255,.13),transparent 70%)}
+.tile{position:relative;overflow:hidden}
+.logo{box-shadow:0 0 0 2px #fff3,0 0 18px #e2660f88}
+.ny-greet{background:linear-gradient(90deg,#c62828,#e2660f);color:#fff!important;border-radius:10px;padding:4px 10px;display:inline-block;box-shadow:0 2px 10px #c6282860;font-size:12px}
+.ny-lights{height:26px}.ny-lights::before{content:"";position:absolute;left:0;right:0;top:3px;height:14px;border-top:2px solid #3b6b4c;border-radius:50%/100% 100% 0 0;opacity:.9}
+.ny-lights i{width:10px;height:14px;margin-top:8px}
+.ny-tree{position:fixed;right:6px;bottom:4px;font-size:34px;pointer-events:none;z-index:30;filter:drop-shadow(0 0 10px #3fd16b88);animation:nyt 3s ease-in-out infinite}
+@keyframes nyt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+body{padding-top:30px}
+
+/* til tanlash animatsiyasi */
+.langs{position:relative;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);gap:0}
+.langs .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:10px;background:linear-gradient(135deg,#f0791e,#d9560a);box-shadow:0 4px 14px #e2660f66;transition:transform .38s cubic-bezier(.34,1.45,.5,1),width .38s;z-index:0}
+.lang{position:relative;z-index:1;border:0!important;background:transparent!important;transition:color .25s,transform .15s}
+.lang.on{background:transparent!important;font-weight:600}
+.lang:active{transform:scale(.94)}
+.lang .rp{position:absolute;border-radius:50%;background:#fff5;pointer-events:none;transform:scale(0);animation:rp .5s ease-out forwards}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+.lang{overflow:hidden}
+@keyframes lsw{0%{opacity:0;transform:translateY(8px) scale(.98);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
+.lswap .tile,.lswap .sub,.lswap .ny-greet,.lswap .q,.lswap .step,.lswap h2,.lswap .acts{animation:lsw .45s ease both}
+.lswap .tile:nth-child(2){animation-delay:.04s}.lswap .tile:nth-child(3){animation-delay:.08s}.lswap .tile:nth-child(4){animation-delay:.12s}
+.lswap .tile:nth-child(5){animation-delay:.16s}.lswap .tile:nth-child(6){animation-delay:.2s}.lswap .tile:nth-child(7){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){.langs .pill{transition:none}.lswap *{animation:none!important}}
+
+/* ===== qadamlar animatsiyasi ===== */
+section:not([hidden]){animation:secin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes secin{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.lbl .num{animation:numpop .5s .15s cubic-bezier(.34,1.6,.5,1) both}
+@keyframes numpop{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+.chip{animation:chipin .4s cubic-bezier(.2,.8,.2,1) both;transition:transform .15s,background .25s,box-shadow .25s}
+@keyframes chipin{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+.chip:nth-child(2){animation-delay:.04s}.chip:nth-child(3){animation-delay:.08s}.chip:nth-child(4){animation-delay:.12s}.chip:nth-child(5){animation-delay:.16s}
+.chip:nth-child(6){animation-delay:.2s}.chip:nth-child(7){animation-delay:.24s}.chip:nth-child(8){animation-delay:.28s}.chip:nth-child(n+9){animation-delay:.32s}
+.chip:active,.tile:active,.btn:active,.foot a:active{transform:scale(.95)}
+.chip.on{animation:chipon .4s cubic-bezier(.34,1.6,.5,1);box-shadow:0 4px 14px #e2660f66}
+@keyframes chipon{0%{transform:scale(.88)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.tile{transition:transform .18s,box-shadow .25s,border-color .25s}
+.tile.on,.tile.sel,.tile.active{border-color:var(--accent)!important;box-shadow:0 0 0 2px #e2660f66,0 8px 22px #e2660f44!important;animation:chipon .4s}
+.info:not([hidden]){animation:infoin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes infoin{from{opacity:0;transform:translateY(-8px);max-height:0}to{opacity:1;transform:none;max-height:300px}}
+input,textarea{transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
+.err:not([hidden]){animation:shake .45s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+#send{position:relative;overflow:hidden;box-shadow:0 8px 22px #e2660f55;transition:transform .15s}
+#send:not([hidden])::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff5,transparent);transform:skewX(-20deg);animation:shine 3.2s 1s infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+#send:active{transform:scale(.97)}
+.foot a{transition:transform .15s}
+@media (prefers-reduced-motion:reduce){section,.chip,.lbl .num,.info,.err,#send::after{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="ny-lights" id="nyl"></div><canvas id="ny-snow"></canvas><div class="ny-tree" id="nyt">🎄</div>
 
 <div class="top">
-  <div class="logo">U</div>
+  <div class="logo">U<svg class="ny-hat" viewBox="0 0 34 30"><path d="M4 24C6 10 14 3 27 4c-3 4-3 9-1 14z" fill="#e53935"/><path d="M2 21q14 7 28-3l2 5q-15 8-32 1z" fill="#fff"/><circle cx="28" cy="5" r="4" fill="#fff"/></svg></div>
   <div>
     <h1>USTA RASHID</h1>
+    <div class="ny-greet" id="nyg" style="text-align:left;margin:0 0 2px">🎄 Yangi yil bilan! · Янги йил билан! · С Новым годом!</div>
     <div class="sub" id="sub">Texnika · Konditsioner · Videokuzatuv · Santexnika · Printer · Kompyuter</div>
   </div>
 </div>
 
-<div class="langs">
+<div class="langs"><span class="pill" id="lpill"></span>
   <button class="lang on" data-lang="lat">O‘zbekcha</button>
   <button class="lang" data-lang="cyr">Ўзбекча</button>
   <button class="lang" data-lang="ru">Русский</button>
@@ -387,12 +441,14 @@ function setLang(l){
   lang=l;
   var bs=document.querySelectorAll(".lang");
   for(var i=0;i<bs.length;i++)bs[i].className="lang"+(bs[i].dataset.lang===l?" on":"");
+  try{var on=document.querySelector(".lang.on"),pl=document.getElementById("lpill");if(on&&pl){pl.style.width=on.offsetWidth+"px";pl.style.transform="translateX("+on.offsetLeft+"px)"}
+  document.body.classList.remove("lswap");void document.body.offsetWidth;if(window.__lsInit)document.body.classList.add("lswap");setTimeout(function(){document.body.classList.remove("lswap")},900);window.__lsInit=1}catch(e){}
   document.documentElement.lang=(l==="ru"?"ru":"uz");
   redraw();
 }
 var langBtns=document.querySelectorAll(".lang");
 for(var i=0;i<langBtns.length;i++){
-  (function(b){b.onclick=function(){setLang(b.dataset.lang)}})(langBtns[i]);
+  (function(b){b.onclick=function(ev){var r=document.createElement("span");r.className="rp";var d=Math.max(b.offsetWidth,b.offsetHeight)*1.6;r.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(ev.offsetX-d/2)+"px;top:"+(ev.offsetY-d/2)+"px";b.appendChild(r);setTimeout(function(){r.remove()},520);setLang(b.dataset.lang)}})(langBtns[i]);
 }
 
 /* ---------- manzil / telefon ---------- */
@@ -446,11 +502,22 @@ $("send").onclick=submit;
 $("call").href="tel:"+PHONE;
 $("map").href="https://maps.google.com/?q="+encodeURIComponent(ADDRESS);
 if(tg){
-  tg.ready();tg.expand();
+  tg.ready();tg.expand();try{tg.setHeaderColor('#0f1a2b');tg.setBackgroundColor('#0f1a2b');tg.setBottomBarColor&&tg.setBottomBarColor('#0f1a2b')}catch(e){}
   var lc=(tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||"";
   setLang(lc.indexOf("ru")===0?"ru":"lat");
 }else{setLang("lat");}
 redraw();
+</script>
+
+<script>
+(function(){var NY=true; if(!NY){['nyl','ny-snow','nyg','nyt'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove()});var h=document.querySelector('.ny-hat');if(h)h.remove();return}
+var L=document.getElementById('nyl'),n=Math.max(8,Math.floor(innerWidth/38));for(var i=0;i<n;i++)L.appendChild(document.createElement('i'));
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var c=document.getElementById('ny-snow'),x=c.getContext('2d'),W,H,P=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+var N=Math.min(55,Math.floor(W/9));for(i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*3,v:.4+Math.random()*.9,p:Math.random()*6});
+function f(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(180,210,255,.9)';x.shadowBlur=3;
+P.forEach(function(q){q.y+=q.v;q.p+=.02;q.x+=Math.sin(q.p)*.5;if(q.y>H+5){q.y=-5;q.x=Math.random()*W}x.beginPath();x.arc(q.x,q.y,q.r,0,6.3);x.fill()});requestAnimationFrame(f)}f()})();
 </script>
 </body>
 </html>
