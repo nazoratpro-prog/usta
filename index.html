@@ -171,6 +171,17 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
 .promo .pr2{animation-delay:.66s}.promo .pr3{animation-delay:1.33s}
 @keyframes pRing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.promo *,.promo{animation:none!important}}
+
+.shint{position:fixed;left:50%;bottom:16px;z-index:50;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:rgba(26,40,64,.92);border:1px solid #3a4d6b;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;overflow:hidden;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.shint.show{opacity:1;transform:none}
+.shint svg{position:absolute;left:0;top:0;width:56px;height:56px}
+.shint .fg{animation:fSw 1.9s cubic-bezier(.4,0,.2,1) infinite}
+.shint .rp{transform-box:fill-box;transform-origin:center;animation:fRp 1.9s ease-out infinite}
+.shint .tr{animation:fTr 1.9s ease-out infinite}
+@keyframes fSw{0%{transform:translateY(14px);opacity:0}12%{opacity:1}72%{transform:translateY(-12px);opacity:1}100%{transform:translateY(-16px);opacity:0}}
+@keyframes fRp{0%{transform:scale(.4);opacity:.9}35%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+@keyframes fTr{0%,15%{opacity:0}50%{opacity:.8}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.shint .fg,.shint .rp,.shint .tr{animation:none}.shint .fg{opacity:1}}
 </style>
 </head>
 <body>
@@ -589,6 +600,25 @@ document.getElementById("p-btn").onclick=function(){
   hide("e-note");
   try{document.getElementById("s-address").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
 };
+})();
+</script>
+
+<script>
+(function(){
+var el=document.createElement("div");el.className="shint";el.setAttribute("aria-hidden","true");
+el.innerHTML='<svg viewBox="0 0 56 56"><g class="tr" fill="none" stroke="#e2660f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14l6-6 6 6"/><path d="M22 22l6-6 6 6" opacity=".5"/></g><circle class="rp" cx="28" cy="34" r="9" fill="#e2660f"/><g class="fg"><rect x="23" y="28" width="10" height="24" rx="5" fill="#f3f6fb"/><circle cx="28" cy="31" r="4" fill="#e2660f"/></g></svg>';
+document.body.appendChild(el);
+var gone=false;
+function kill(){gone=true;el.classList.remove("show");setTimeout(function(){try{el.remove()}catch(e){}},700)}
+function check(){
+  if(gone)return;
+  var max=(document.documentElement.scrollHeight||0)-window.innerHeight;
+  if(window.scrollY>60||max<80)kill();
+}
+window.addEventListener("scroll",check,{passive:true});
+window.addEventListener("touchmove",function(){setTimeout(check,50)},{passive:true});
+setTimeout(function(){if(!gone){check();if(!gone)el.classList.add("show")}},1500);
+setTimeout(function(){if(!gone)kill()},14000);
 })();
 </script>
 </body>
