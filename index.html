@@ -155,12 +155,12 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
 .promo{position:relative;overflow:hidden;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#1a2840;border:1.5px solid #e2660f;animation:pIn .6s ease both}
 @keyframes pIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .promo .tag{display:inline-block;background:#e2660f;color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:12px}
-.promo .prow{display:flex;align-items:center;gap:8px;margin-top:4px}.promo .pcarbox{display:block;flex:0 0 44%;width:44%}.promo .ptx{flex:1;min-width:0}
-.promo h2{margin:0;font-size:15px;line-height:1.25;color:#f3f6fb;text-align:left}
-.promo .price{font-size:27px;font-weight:800;color:#e2660f;line-height:1.15;text-align:left;animation:pPop 2.4s ease-in-out infinite}
+.promo .prow{display:flex;align-items:center;gap:8px;margin-top:4px}.promo .pcarbox{display:block;flex:0 0 36%;width:36%}.promo .old{display:flex;align-items:center;gap:6px;margin-top:2px}.promo .os{position:relative;display:inline-block;font-size:13px;color:#97a6bd;animation:oFly 4.8s ease-in-out infinite}.promo .os::after{content:"";position:absolute;left:-2px;right:-2px;top:54%;height:2px;border-radius:1px;background:#e0342f;transform-origin:left center;animation:oLine 4.8s ease-out infinite}@keyframes oLine{0%{transform:scaleX(0)}14%,100%{transform:scaleX(1)}}@keyframes oFly{0%,48%{transform:none;opacity:1}72%{transform:translate(38px,-30px) rotate(22deg) scale(.6);opacity:0}86%{transform:translate(-10px,8px);opacity:0}100%{transform:none;opacity:1}}.promo .pc{background:#e0342f;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px}.promo .ptx{flex:1;min-width:0}
+.promo h2{margin:0;font-size:14px;line-height:1.25;color:#f3f6fb;text-align:left}
+.promo .price{font-size:22px;font-weight:800;color:#e2660f;line-height:1.15;text-align:left;animation:pPop 2.4s ease-in-out infinite}
 @keyframes pPop{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.promo .pd{font-size:13px;line-height:1.3;color:#c3cee0;margin:2px 0 8px;text-align:left}
-.promo .pbtn{position:relative;overflow:hidden;width:100%;padding:10px;border:0;border-radius:10px;background:#e2660f;color:#fff;font-size:15px;font-weight:700}
+.promo .pd{font-size:12px;line-height:1.25;color:#c3cee0;margin:0 0 7px;text-align:left}
+.promo .pbtn{position:relative;overflow:hidden;width:100%;padding:9px;border:0;border-radius:10px;background:#e2660f;color:#fff;font-size:15px;font-weight:700}
 .promo .pbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:rgba(255,255,255,.35);transform:skewX(-20deg);animation:pSh 2.8s ease-in-out infinite}
 @keyframes pSh{0%{left:-60%}55%,100%{left:130%}}
 .promo .pcar{animation:pDrive 3s ease-in-out infinite alternate}
@@ -217,7 +217,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
       <g transform="translate(110 140)"><circle r="29" fill="#161e2d"/><circle r="19" fill="#c9d4e4"/><g class="pw"><path d="M0 -18 L0 18 M-17 -6 L17 6 M-17 6 L17 -6" stroke="#6f8099" stroke-width="4"/></g></g>
       <g transform="translate(410 140)"><circle r="29" fill="#161e2d"/><circle r="19" fill="#c9d4e4"/><g class="pw"><path d="M0 -18 L0 18 M-17 -6 L17 6 M-17 6 L17 -6" stroke="#6f8099" stroke-width="4"/></g></g>
     </g>
-  </svg><div class="ptx"><h2 id="p-name"></h2><div class="price" id="p-price"></div></div></div>
+  </svg><div class="ptx"><h2 id="p-name"></h2><div class="old"><span class="os"><span id="p-old"></span></span><span class="pc">-31%</span></div><div class="price" id="p-price"></div></div></div>
   <div class="pd" id="p-desc"></div>
   <button class="pbtn" id="p-btn" type="button"></button>
 </div>
@@ -579,13 +579,13 @@ P.forEach(function(q){q.y+=q.v;q.p+=.012;q.x+=Math.sin(q.p)*.25;q.a+=q.w;if(q.y>
 var PR={
 lat:{tag:"🎁 Yangi yilgacha aksiya",name:"Avtomobilga Bluetooth o‘rnatish",price:"89 000 so‘m",desc:"Hammasi ichida: qurilma + o‘rnatish + sozlash",btn:"Aksiyaga yozilish",note:"AKSIYA: Avtomobilga Bluetooth o'rnatish — 89 000 so'm (hammasi ichida)"},
 cyr:{tag:"🎁 Янги йилгача акция",name:"Автомобилга Bluetooth ўрнатиш",price:"89 000 сўм",desc:"Ҳаммаси ичида: қурилма + ўрнатиш + созлаш",btn:"Акцияга ёзилиш",note:"АКЦИЯ: Автомобилга Bluetooth ўрнатиш — 89 000 сўм (ҳаммаси ичида)"},
-ru:{tag:"🎁 Акция до Нового года",name:"Установка Bluetooth в автомобиль",price:"89 000 сум",desc:"Всё включено: устройство + установка + настройка",btn:"Записаться на акцию",note:"АКЦИЯ: Установка Bluetooth в автомобиль — 89 000 сум (всё включено)"}};
+ru:{tag:"🎁 Акция до Нового года",name:"Установка Bluetooth в автомобиль",price:"89 000 сум",desc:"Всё включено: устройство, установка, настройка",btn:"Записаться на акцию",note:"АКЦИЯ: Установка Bluetooth в автомобиль — 89 000 сум (всё включено)"}};
 var on=false;try{on=new Date()<new Date("2027-01-01T00:00:00+05:00")}catch(e){}
 var box=document.getElementById("promo");if(!box)return;
 function paint(){
   var p=PR[lang]||PR.lat;
   document.getElementById("p-tag").textContent=p.tag;document.getElementById("p-name").textContent=p.name;
-  document.getElementById("p-price").textContent=p.price;document.getElementById("p-desc").textContent=p.desc;
+  document.getElementById("p-price").textContent=p.price;document.getElementById("p-old").textContent="129 000";document.getElementById("p-desc").textContent=p.desc;
   document.getElementById("p-btn").textContent=p.btn;
 }
 if(!on)return;
