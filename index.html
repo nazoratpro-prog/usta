@@ -152,15 +152,15 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
 .foot a{transition:transform .15s}
 @media (prefers-reduced-motion:reduce){section,.chip,.lbl .num,.info,.err,#send::after{animation:none!important}}
 
-.promo{position:relative;overflow:hidden;margin:0 0 16px;padding:14px;border-radius:16px;background:#1a2840;border:1.5px solid #e2660f;animation:pIn .6s ease both}
+.promo{position:relative;overflow:hidden;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#1a2840;border:1.5px solid #e2660f;animation:pIn .6s ease both}
 @keyframes pIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.promo .tag{display:inline-block;background:#e2660f;color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:14px}
-.promo .pcarbox{display:block;width:100%;max-width:300px;margin:6px auto 0}
-.promo h2{margin:6px 0 0;font-size:19px;line-height:1.25;color:#f3f6fb;text-align:center}
-.promo .price{font-size:38px;font-weight:800;color:#e2660f;line-height:1.15;text-align:center;animation:pPop 2.4s ease-in-out infinite}
+.promo .tag{display:inline-block;background:#e2660f;color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:12px}
+.promo .prow{display:flex;align-items:center;gap:8px;margin-top:4px}.promo .pcarbox{display:block;flex:0 0 44%;width:44%}.promo .ptx{flex:1;min-width:0}
+.promo h2{margin:0;font-size:15px;line-height:1.25;color:#f3f6fb;text-align:left}
+.promo .price{font-size:27px;font-weight:800;color:#e2660f;line-height:1.15;text-align:left;animation:pPop 2.4s ease-in-out infinite}
 @keyframes pPop{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.promo .pd{font-size:15px;line-height:1.35;color:#c3cee0;margin:2px 0 12px;text-align:center}
-.promo .pbtn{position:relative;overflow:hidden;width:100%;padding:14px;border:0;border-radius:12px;background:#e2660f;color:#fff;font-size:17px;font-weight:700}
+.promo .pd{font-size:13px;line-height:1.3;color:#c3cee0;margin:2px 0 8px;text-align:left}
+.promo .pbtn{position:relative;overflow:hidden;width:100%;padding:10px;border:0;border-radius:10px;background:#e2660f;color:#fff;font-size:15px;font-weight:700}
 .promo .pbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:rgba(255,255,255,.35);transform:skewX(-20deg);animation:pSh 2.8s ease-in-out infinite}
 @keyframes pSh{0%{left:-60%}55%,100%{left:130%}}
 .promo .pcar{animation:pDrive 3s ease-in-out infinite alternate}
@@ -194,7 +194,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
 
 <div class="promo" id="promo" hidden>
   <span class="tag" id="p-tag"></span>
-  <svg class="pcarbox" viewBox="0 0 520 210" aria-hidden="true">
+  <div class="prow"><svg class="pcarbox" viewBox="0 0 520 210" aria-hidden="true">
     <g transform="translate(400 38)"><circle class="pr" r="22" fill="none" stroke="#e2660f" stroke-width="4"/><circle class="pr pr2" r="22" fill="none" stroke="#e2660f" stroke-width="4"/><circle class="pr pr3" r="22" fill="none" stroke="#e2660f" stroke-width="4"/><circle r="24" fill="#e2660f"/><path d="M-6 -10 L7 4 L0 11 L0 -11 L7 -4 L-6 10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
     <line x1="0" y1="190" x2="520" y2="190" stroke="#26364f" stroke-width="3"/>
     <g class="pcar" transform="translate(0 40)">
@@ -206,9 +206,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
       <g transform="translate(110 140)"><circle r="29" fill="#161e2d"/><circle r="19" fill="#c9d4e4"/><g class="pw"><path d="M0 -18 L0 18 M-17 -6 L17 6 M-17 6 L17 -6" stroke="#6f8099" stroke-width="4"/></g></g>
       <g transform="translate(410 140)"><circle r="29" fill="#161e2d"/><circle r="19" fill="#c9d4e4"/><g class="pw"><path d="M0 -18 L0 18 M-17 -6 L17 6 M-17 6 L17 -6" stroke="#6f8099" stroke-width="4"/></g></g>
     </g>
-  </svg>
-  <h2 id="p-name"></h2>
-  <div class="price" id="p-price"></div>
+  </svg><div class="ptx"><h2 id="p-name"></h2><div class="price" id="p-price"></div></div></div>
   <div class="pd" id="p-desc"></div>
   <button class="pbtn" id="p-btn" type="button"></button>
 </div>
