@@ -151,6 +151,26 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
 #send:active{transform:scale(.97)}
 .foot a{transition:transform .15s}
 @media (prefers-reduced-motion:reduce){section,.chip,.lbl .num,.info,.err,#send::after{animation:none!important}}
+
+.promo{position:relative;overflow:hidden;margin:0 0 16px;padding:14px;border-radius:16px;background:#1a2840;border:1.5px solid #e2660f;animation:pIn .6s ease both}
+@keyframes pIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.promo .tag{display:inline-block;background:#e2660f;color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:14px}
+.promo .pcarbox{display:block;width:100%;max-width:300px;margin:6px auto 0}
+.promo h2{margin:6px 0 0;font-size:19px;line-height:1.25;color:#f3f6fb;text-align:center}
+.promo .price{font-size:38px;font-weight:800;color:#e2660f;line-height:1.15;text-align:center;animation:pPop 2.4s ease-in-out infinite}
+@keyframes pPop{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.promo .pd{font-size:15px;line-height:1.35;color:#c3cee0;margin:2px 0 12px;text-align:center}
+.promo .pbtn{position:relative;overflow:hidden;width:100%;padding:14px;border:0;border-radius:12px;background:#e2660f;color:#fff;font-size:17px;font-weight:700}
+.promo .pbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:rgba(255,255,255,.35);transform:skewX(-20deg);animation:pSh 2.8s ease-in-out infinite}
+@keyframes pSh{0%{left:-60%}55%,100%{left:130%}}
+.promo .pcar{animation:pDrive 3s ease-in-out infinite alternate}
+@keyframes pDrive{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.promo .pw{transform-box:fill-box;transform-origin:center;animation:pSpin .9s linear infinite}
+@keyframes pSpin{to{transform:rotate(360deg)}}
+.promo .pr{transform-box:fill-box;transform-origin:center;animation:pRing 2s ease-out infinite}
+.promo .pr2{animation-delay:.66s}.promo .pr3{animation-delay:1.33s}
+@keyframes pRing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.promo *,.promo{animation:none!important}}
 </style>
 </head>
 <body>
@@ -171,6 +191,27 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
   <button class="lang" data-lang="ru">Русский</button>
 </div>
 
+
+<div class="promo" id="promo" hidden>
+  <span class="tag" id="p-tag"></span>
+  <svg class="pcarbox" viewBox="0 0 520 210" aria-hidden="true">
+    <g transform="translate(400 38)"><circle class="pr" r="22" fill="none" stroke="#e2660f" stroke-width="4"/><circle class="pr pr2" r="22" fill="none" stroke="#e2660f" stroke-width="4"/><circle class="pr pr3" r="22" fill="none" stroke="#e2660f" stroke-width="4"/><circle r="24" fill="#e2660f"/><path d="M-6 -10 L7 4 L0 11 L0 -11 L7 -4 L-6 10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <line x1="0" y1="190" x2="520" y2="190" stroke="#26364f" stroke-width="3"/>
+    <g class="pcar" transform="translate(0 40)">
+      <path d="M18 138 L18 100 Q18 90 30 88 L110 84 L150 44 Q158 38 170 38 L290 38 Q302 38 310 44 L385 84 L470 94 Q500 100 502 118 L502 138 Z" fill="#e9eef5" stroke="#8798b0" stroke-width="2"/>
+      <path d="M126 80 L158 50 L206 50 L206 80 Z M216 50 L286 50 L336 80 L216 80 Z" fill="#1b2d4d"/>
+      <path d="M210 50 L210 135 M120 88 L120 135" stroke="#a9b8cd" stroke-width="2"/>
+      <path d="M470 98 Q496 100 500 112 L470 112 Z" fill="#fff6c8"/><rect x="16" y="98" width="12" height="16" rx="3" fill="#e0342f"/>
+      <circle cx="110" cy="140" r="36" fill="#0b1424"/><circle cx="410" cy="140" r="36" fill="#0b1424"/>
+      <g transform="translate(110 140)"><circle r="29" fill="#161e2d"/><circle r="19" fill="#c9d4e4"/><g class="pw"><path d="M0 -18 L0 18 M-17 -6 L17 6 M-17 6 L17 -6" stroke="#6f8099" stroke-width="4"/></g></g>
+      <g transform="translate(410 140)"><circle r="29" fill="#161e2d"/><circle r="19" fill="#c9d4e4"/><g class="pw"><path d="M0 -18 L0 18 M-17 -6 L17 6 M-17 6 L17 -6" stroke="#6f8099" stroke-width="4"/></g></g>
+    </g>
+  </svg>
+  <h2 id="p-name"></h2>
+  <div class="price" id="p-price"></div>
+  <div class="pd" id="p-desc"></div>
+  <button class="pbtn" id="p-btn" type="button"></button>
+</div>
 <section id="s-kind">
   <div class="lbl"><span class="num">1</span><span id="l-kind"></span></div>
   <div class="tiles" id="kinds"></div>
@@ -522,6 +563,35 @@ for(var k=0;k<6;k++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,
 x.restore()}
 function f(){x.clearRect(0,0,W,H);
 P.forEach(function(q){q.y+=q.v;q.p+=.012;q.x+=Math.sin(q.p)*.25;q.a+=q.w;if(q.y>H+10){q.y=-10;q.x=Math.random()*W}flake(q)});requestAnimationFrame(f)}f()})();
+</script>
+
+<script>
+(function(){
+var PR={
+lat:{tag:"🎁 Yangi yilgacha aksiya",name:"Avtomobilga Bluetooth o‘rnatish",price:"89 000 so‘m",desc:"Hammasi ichida: qurilma + o‘rnatish + sozlash",btn:"Aksiyaga yozilish",note:"AKSIYA: Avtomobilga Bluetooth o'rnatish — 89 000 so'm (hammasi ichida)"},
+cyr:{tag:"🎁 Янги йилгача акция",name:"Автомобилга Bluetooth ўрнатиш",price:"89 000 сўм",desc:"Ҳаммаси ичида: қурилма + ўрнатиш + созлаш",btn:"Акцияга ёзилиш",note:"АКЦИЯ: Автомобилга Bluetooth ўрнатиш — 89 000 сўм (ҳаммаси ичида)"},
+ru:{tag:"🎁 Акция до Нового года",name:"Установка Bluetooth в автомобиль",price:"89 000 сум",desc:"Всё включено: устройство + установка + настройка",btn:"Записаться на акцию",note:"АКЦИЯ: Установка Bluetooth в автомобиль — 89 000 сум (всё включено)"}};
+var on=false;try{on=new Date()<new Date("2027-01-01T00:00:00+05:00")}catch(e){}
+var box=document.getElementById("promo");if(!box)return;
+function paint(){
+  var p=PR[lang]||PR.lat;
+  document.getElementById("p-tag").textContent=p.tag;document.getElementById("p-name").textContent=p.name;
+  document.getElementById("p-price").textContent=p.price;document.getElementById("p-desc").textContent=p.desc;
+  document.getElementById("p-btn").textContent=p.btn;
+}
+if(!on)return;
+box.hidden=false;paint();
+var _sl=setLang;
+setLang=function(l){_sl(l);paint()};
+document.getElementById("p-btn").onclick=function(){
+  var p=PR[lang]||PR.lat;
+  pickKind("Boshqa");
+  sel.problem=null;
+  var n=document.getElementById("note");n.value=p.note;
+  hide("e-note");
+  try{document.getElementById("s-address").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
+};
+})();
 </script>
 </body>
 </html>
