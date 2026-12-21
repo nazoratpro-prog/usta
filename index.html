@@ -185,6 +185,27 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
 </style>
 </head>
 <body>
+<script>
+(function(){
+try{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var k="usta_splash",n=Date.now(),p=+localStorage.getItem(k)||0;if(n-p<3600000)return;localStorage.setItem(k,n)}catch(e){}
+var l="lat";try{l=localStorage.getItem("usta_lang")||"";if(!l){var tl=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user&&Telegram.WebApp.initDataUnsafe.user.language_code)||"";l=tl==="ru"?"ru":"lat"}}catch(e){l="lat"}
+var SUB={lat:"Ta’mirlash · Montaj · Xizmat",cyr:"Таъмирлаш · Монтаж · Хизмат",ru:"Ремонт · Монтаж · Сервис"};
+var st=document.createElement("style");st.textContent="#spl{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 38%,#1d3150 0%,#0f1a2b 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:splOut .5s ease 2.4s forwards}#spl svg{width:200px;height:200px;overflow:visible;animation:splIn .7s cubic-bezier(.2,.8,.2,1) both}#spl .bg{transform-origin:0 0;animation:splSp 7s linear infinite}#spl .sg{transform-origin:0 0;animation:splSp2 3.5s linear infinite}#spl h1{margin:26px 0 0;font:800 32px Arial,sans-serif;letter-spacing:3px;color:#f3f6fb}#spl h1 span{display:inline-block;opacity:0;animation:splL .45s ease both}#spl .sb{margin-top:12px;font:15px Arial,sans-serif;color:#97a6bd;opacity:0;animation:splF .5s ease 1.4s forwards}#spl .br{margin-top:44px;width:180px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#spl .br i{display:block;height:100%;width:0;background:#e2660f;border-radius:3px;animation:splB 1.5s cubic-bezier(.3,.7,.3,1) .6s forwards}@keyframes splIn{from{opacity:0;transform:scale(.3) rotate(-120deg)}to{opacity:1;transform:none}}@keyframes splSp{to{transform:rotate(360deg)}}@keyframes splSp2{to{transform:rotate(-720deg)}}@keyframes splL{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}@keyframes splF{to{opacity:1}}@keyframes splB{to{width:100%}}@keyframes splOut{to{opacity:0;visibility:hidden}}";
+document.head.appendChild(st);
+var d="",N=12,R1=62,R2=80;
+function P(r,t){return(r*Math.cos(t)).toFixed(1)+" "+(r*Math.sin(t)).toFixed(1)}
+for(var i=0;i<N;i++){var a=i/N*2*Math.PI,w=Math.PI/N*.55,w2=Math.PI/N*.38;d+=(i?"L":"M")+P(R1,a-w)+"L"+P(R2,a-w2)+"L"+P(R2,a+w2)+"L"+P(R1,a+w)}
+d+="Z M28 0A28 28 0 1 0 -28 0A28 28 0 1 0 28 0Z";
+var h="";"USTA RASHID".split("").forEach(function(c,i){h+='<span style="animation-delay:'+(0.8+i*0.04)+'s">'+(c===" "?"&nbsp;":c)+"</span>"});
+var el=document.createElement("div");el.id="spl";
+el.innerHTML='<svg viewBox="-100 -100 240 240"><g class="bg"><path d="'+d+'" fill="#e2660f" fill-rule="evenodd"/></g><g transform="translate(70 70) scale(.45)"><g class="sg"><path d="'+d+'" fill="#f3f6fb" fill-rule="evenodd"/></g></g></svg><h1>'+h+'</h1><div class="sb">'+SUB[l]+'</div><div class="br"><i></i></div>';
+document.body.insertBefore(el,document.body.firstChild);
+var done=false;function rm(){if(done)return;done=true;try{el.remove();st.remove()}catch(e){}}
+el.addEventListener("click",function(){el.style.transition="opacity .25s";el.style.opacity="0";setTimeout(rm,260)});
+setTimeout(rm,3000);
+})();
+</script>
 <div class="ny-lights" id="nyl"></div><canvas id="ny-snow"></canvas><div class="ny-tree" id="nyt">🎄</div>
 
 <div class="top">
@@ -203,6 +224,11 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
 </div>
 
 
+<section id="s-kind">
+  <div class="lbl"><span class="num">1</span><span id="l-kind"></span></div>
+  <div class="tiles" id="kinds"></div>
+  <div class="info" id="kind-info" hidden></div>
+</section>
 <div class="promo" id="promo" hidden>
   <span class="tag" id="p-tag"></span>
   <div class="prow"><svg class="pcarbox" viewBox="0 0 520 210" aria-hidden="true">
@@ -221,11 +247,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #e2660f44}
   <div class="pd" id="p-desc"></div>
   <button class="pbtn" id="p-btn" type="button"></button>
 </div>
-<section id="s-kind">
-  <div class="lbl"><span class="num">1</span><span id="l-kind"></span></div>
-  <div class="tiles" id="kinds"></div>
-  <div class="info" id="kind-info" hidden></div>
-</section>
+
 
 <section id="s-item" hidden>
   <div class="lbl"><span class="num">2</span><span id="l-item"></span></div>
@@ -488,7 +510,7 @@ function redraw(){
   }
 }
 function setLang(l){
-  lang=l;
+  lang=l;try{localStorage.setItem("usta_lang",l)}catch(e){}
   var bs=document.querySelectorAll(".lang");
   for(var i=0;i<bs.length;i++)bs[i].className="lang"+(bs[i].dataset.lang===l?" on":"");
   try{var on=document.querySelector(".lang.on"),pl=document.getElementById("lpill");if(on&&pl){pl.style.width=on.offsetWidth+"px";pl.style.transform="translateX("+on.offsetLeft+"px)"}
